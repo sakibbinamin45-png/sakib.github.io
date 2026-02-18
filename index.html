@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Beloved Mehi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #2D1B4E;
+      --bg-mid: #4A2C6A;
+      --bg-light: #7B4B94;
+      --accent: #E8B4D8;
+      --accent-warm: #F5D0E8;
+      --cream: #FFF8F0;
+      --rose: #E8A4C9;
+      --gold: #D4A574;
+      --lavender-soft: #C8A2C8;
+      --lavender-light: #E6E0F0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-mid) 50%, var(--bg-light) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--cream);
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Floating Hearts Background */
+    .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      animation: floatUp linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.5);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      90% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-100px) rotate(720deg) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* Sparkle Effect */
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--accent-warm);
+      border-radius: 50%;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      padding: 2rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-warm) 0%, var(--rose) 50%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: titleReveal 1.5s ease-out forwards;
+      opacity: 0;
+      text-align: center;
+    }
+
+    @keyframes titleReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      color: var(--lavender-soft);
+      margin-top: 1rem;
+      animation: fadeIn 1s ease-out 0.5s forwards;
+      opacity: 0;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Navigation Pills */
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 3rem;
+      animation: fadeIn 1s ease-out 0.8s forwards;
+      opacity: 0;
+    }
+
+    .nav-pill {
+      padding: 0.75rem 1.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(232, 180, 216, 0.3);
+      border-radius: 50px;
+      color: var(--accent-warm);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      font-weight: 500;
+    }
+
+    .nav-pill:hover {
+      background: rgba(232, 180, 216, 0.2);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(232, 180, 216, 0.2);
+    }
+
+    .nav-pill.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--rose) 100%);
+      color: var(--bg-deep);
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+      padding: 4rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section.active {
+      display: block;
+      animation: sectionReveal 0.6s ease-out forwards;
+    }
+
+    @keyframes sectionReveal {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(135deg, var(--accent-warm) 0%, var(--rose) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Love Letter */
+    .love-letter {
+      background: linear-gradient(145deg, rgba(74, 44, 106, 0.8) 0%, rgba(45, 27, 78, 0.9) 100%);
+      border-radius: 20px;
+      padding: 3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      border: 1px solid rgba(232, 180, 216, 0.2);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .love-letter::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(232, 180, 216, 0.1) 0%, transparent 50%);
+      animation: letterGlow 8s linear infinite;
+    }
+
+    @keyframes letterGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .letter-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-greeting {
+      font-size: 1.5rem;
+      color: var(--accent-warm);
+      margin-bottom: 1.5rem;
+    }
+
+    .letter-text {
+      font-size: 1.1rem;
+      line-height: 2;
+      color: var(--lavender-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .letter-signature {
+      font-size: 1.3rem;
+      color: var(--rose);
+      text-align: right;
+      font-style: italic;
+      margin-top: 2rem;
+    }
+
+    .letter-heart {
+      text-align: center;
+      margin-top: 2rem;
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Memories Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--rose) 50%, var(--gold) 100%);
+      border-radius: 3px;
+    }
+
+    .memory-card {
+      position: relative;
+      margin-left: 2rem;
+      margin-bottom: 2.5rem;
+      padding: 2rem;
+      background: linear-gradient(145deg, rgba(74, 44, 106, 0.7) 0%, rgba(45, 27, 78, 0.8) 100%);
+      border-radius: 16px;
+      border: 1px solid rgba(232, 180, 216, 0.15);
+      cursor: pointer;
+      transition: all 0.4s ease;
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    .memory-card.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .memory-card:hover {
+      transform: translateX(10px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 40px rgba(232, 180, 216, 0.15);
+    }
+
+    .memory-card::before {
+      content: '';
+      position: absolute;
+      left: -2.6rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 3px solid var(--bg-deep);
+      box-shadow: 0 0 20px var(--accent);
+    }
+
+    .memory-date {
+      font-size: 0.9rem;
+      color: var(--rose);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .memory-title {
+      font-size: 1.4rem;
+      color: var(--accent-warm);
+      margin-bottom: 0.5rem;
+    }
+
+    .memory-desc {
+      font-size: 1rem;
+      color: var(--lavender-soft);
+      line-height: 1.6;
+    }
+
+    /* Games Section */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .game-card {
+      background: linear-gradient(145deg, rgba(74, 44, 106, 0.8) 0%, rgba(45, 27, 78, 0.9) 100%);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid rgba(232, 180, 216, 0.2);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(232, 180, 216, 0.2);
+    }
+
+    .game-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .game-title {
+      font-size: 1.3rem;
+      color: var(--accent-warm);
+      margin-bottom: 0.5rem;
+    }
+
+    .game-desc {
+      color: var(--lavender-soft);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .play-btn {
+      padding: 0.75rem 2rem;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--rose) 100%);
+      border: none;
+      border-radius: 50px;
+      color: var(--bg-deep);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(232, 180, 216, 0.4);
+    }
+
+    /* Memory Match Game */
+    .memory-game {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(45, 27, 78, 0.95);
+      z-index: 100;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .memory-game.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .game-score {
+      font-size: 1.2rem;
+      color: var(--accent-warm);
+    }
+
+    .close-btn {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(232, 180, 216, 0.3);
+      border-radius: 50%;
+      color: var(--accent-warm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .close-btn:hover {
+      background: rgba(232, 180, 216, 0.2);
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .memory-card-item {
+      aspect-ratio: 1;
+      background: rgba(123, 75, 148, 0.5);
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .memory-card-item:hover {
+      background: rgba(123, 75, 148, 0.8);
+    }
+
+    .memory-card-item.flipped {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--rose) 100%);
+      border-color: var(--accent-warm);
+    }
+
+    .memory-card-item.matched {
+      background: linear-gradient(135deg, var(--gold) 0%, #E8C4A4 100%);
+      border-color: var(--gold);
+      opacity: 0.8;
+    }
+
+    /* Love Quiz Game */
+    .quiz-game {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(45, 27, 78, 0.95);
+      z-index: 100;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .quiz-game.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .quiz-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .quiz-question {
+      font-size: 1.5rem;
+      color: var(--accent-warm);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .quiz-option {
+      padding: 1rem 1.5rem;
+      background: rgba(123, 75, 148, 0.5);
+      border: 2px solid rgba(232, 180, 216, 0.3);
+      border-radius: 12px;
+      color: var(--lavender-light);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: left;
+      font-size: 1.1rem;
+    }
+
+    .quiz-option:hover {
+      background: rgba(123, 75, 148, 0.8);
+      border-color: var(--accent);
+    }
+
+    .quiz-option.correct {
+      background: rgba(100, 200, 150, 0.3);
+      border-color: #64C896;
+    }
+
+    .quiz-option.wrong {
+      background: rgba(200, 100, 100, 0.3);
+      border-color: #C86464;
+    }
+
+    .quiz-result {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* Catch Hearts Game */
+    .catch-game {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(45, 27, 78, 0.95);
+      z-index: 100;
+      overflow: hidden;
+    }
+
+    .catch-game.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .catch-area {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .catch-score {
+      position: absolute;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      color: var(--accent-warm);
+      z-index: 10;
+    }
+
+    .catch-time {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 1.2rem;
+      color: var(--rose);
+      z-index: 10;
+    }
+
+    .falling-heart {
+      position: absolute;
+      font-size: 2rem;
+      cursor: pointer;
+      animation: fall linear forwards;
+      transition: transform 0.1s ease;
+    }
+
+    .falling-heart:hover {
+      transform: scale(1.3);
+    }
+
+    @keyframes fall {
+      0% { top: -50px; }
+      100% { top: 100vh; }
+    }
+
+    .catcher {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 3rem;
+      transition: left 0.1s ease;
+    }
+
+    /* Secret Message Game */
+    .secret-game {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(45, 27, 78, 0.95);
+      z-index: 100;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .secret-game.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .secret-container {
+      max-width: 500px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .secret-hint {
+      color: var(--lavender-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .secret-input {
+      width: 100%;
+      padding: 1rem;
+      background: rgba(123, 75, 148, 0.5);
+      border: 2px solid rgba(232, 180, 216, 0.3);
+      border-radius: 12px;
+      color: var(--cream);
+      font-size: 1.2rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 1rem;
+    }
+
+    .secret-input:focus {
+      border-color: var(--accent);
+    }
+
+    .secret-message {
+      display: none;
+      margin-top: 2rem;
+      padding: 2rem;
+      background: linear-gradient(145deg, rgba(232, 180, 216, 0.2) 0%, rgba(200, 162, 200, 0.2) 100%);
+      border-radius: 16px;
+      border: 1px solid var(--accent);
+    }
+
+    .secret-message.visible {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-text {
+      color: var(--lavender-soft);
+      font-size: 1rem;
+    }
+
+    .footer-heart {
+      color: var(--rose);
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 640px) {
+      .memory-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+      }
+
+      .memory-card-item {
+        font-size: 1.5rem;
+      }
+
+      .love-letter {
+        padding: 1.5rem;
+      }
+
+      .timeline {
+        padding-left: 1.5rem;
+      }
+
+      .memory-card {
+        margin-left: 1rem;
+        padding: 1.5rem;
+      }
+
+      .memory-card::before {
+        left: -2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Hearts Background -->
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="heroSection">
+    <h1 class="font-display hero-title">Dear Mehi</h1>
+    <p class="hero-subtitle">A little world of love, created by Saku just for you</p>
+    
+    <nav class="nav-pills">
+      <button class="nav-pill active" data-section="letter">Love Letter</button>
+      <button class="nav-pill" data-section="memories">Our Memories</button>
+      <button class="nav-pill" data-section="games">Cute Games</button>
+    </nav>
+  </section>
+
+  <!-- Love Letter Section -->
+  <section class="section active" id="letter">
+    <h2 class="font-display section-title">A Letter From My Heart</h2>
+    
+    <div class="love-letter">
+      <div class="letter-content">
+        <p class="letter-greeting font-display">My Dearest Mehi,</p>
+        
+        <p class="letter-text">
+          From the very first moment our paths crossed, something in my heart whispered that you were special. 
+          Every day since then has only confirmed what my soul already knew — that you are the one I've been waiting for.
+        </p>
+        
+        <p class="letter-text">
+          Your smile lights up my darkest days, your laughter is my favorite melody, and your presence makes 
+          every ordinary moment extraordinary. You've taught me that love isn't just a feeling — it's in the 
+          small gestures, the shared silences, and the way two hearts can speak without words.
+        </p>
+        
+        <p class="letter-text">
+          Thank you for choosing me, for loving me, and for being the most beautiful chapter of my life. 
+          I promise to cherish every moment with you, today and always.
+        </p>
+        
+        <p class="letter-signature font-display">
+          Forever Yours,<br>
+          Saku
+        </p>
+        
+        <div class="letter-heart">
+          <svg width="50" height="50" viewBox="0 0 24 24" fill="var(--rose)">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Memories Section -->
+  <section class="section" id="memories">
+    <h2 class="font-display section-title">Our Beautiful Journey</h2>
+    
+    <div class="timeline">
+      <div class="memory-card" data-delay="0">
+        <p class="memory-date">10th January, 2026</p>
+        <h3 class="memory-title font-display">The Day We Found Each Other</h3>
+        <p class="memory-desc">
+          Fate brought us together on this beautiful day. Two souls who didn't know yet that they were 
+          about to write the most beautiful love story. Little did I know that this day would change 
+          my entire life forever.
+        </p>
+      </div>
+      
+      <div class="memory-card" data-delay="200">
+        <p class="memory-date">28th January, 2026</p>
+        <h3 class="memory-title font-display">The Beginning of Us</h3>
+        <p class="memory-desc">
+          The day we made it official — when "you and I" became "us." My heart was racing, my hands 
+          were trembling, but I knew with absolute certainty that this was exactly where I was meant to be.
+        </p>
+      </div>
+      
+      <div class="memory-card" data-delay="400">
+        <p class="memory-date">3rd February, 2026</p>
+        <h3 class="memory-title font-display">Our First Date</h3>
+        <p class="memory-desc">
+          The butterflies, the nervous excitement, the way time seemed to stop when I looked into your eyes. 
+          Every moment of our first date is etched in my heart like a beautiful painting I never want to fade.
+        </p>
+      </div>
+      
+      <div class="memory-card" data-delay="600">
+        <p class="memory-date">14th February, 2026</p>
+        <h3 class="memory-title font-display">Saku's Proposal to His Love</h3>
+        <p class="memory-desc">
+          On this Valentine's Day, I poured my heart out to you. With trembling hands and hopeful eyes, 
+          I asked you to be mine forever. And when you said yes, it became the most perfect moment of my life. 
+          Mehi, you are my today and all of my tomorrows.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Games Section -->
+  <section class="section" id="games">
+    <h2 class="font-display section-title">Let's Play Together</h2>
+    
+    <div class="games-grid">
+      <div class="game-card">
+        <div class="game-icon">
+          <svg width="50" height="50" viewBox="0 0 24 24" fill="var(--accent-warm)">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l4.59-4.58L18 11l-6 6z"/>
+          </svg>
+        </div>
+        <h3 class="game-title font-display">Memory Match</h3>
+        <p class="game-desc">Find all the matching love pairs! Test your memory with cute symbols.</p>
+        <button class="play-btn" onclick="startMemoryGame()">Play Now</button>
+      </div>
+      
+      <div class="game-card">
+        <div class="game-icon">
+          <svg width="50" height="50" viewBox="0 0 24 24" fill="var(--rose)">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <h3 class="game-title font-display">Love Quiz</h3>
+        <p class="game-desc">How well do you know us? Answer questions about our love story!</p>
+        <button class="play-btn" onclick="startQuizGame()">Play Now</button>
+      </div>
+      
+      <div class="game-card">
+        <div class="game-icon">
+          <svg width="50" height="50" viewBox="0 0 24 24" fill="var(--gold)">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+        </div>
+        <h3 class="game-title font-display">Catch The Hearts</h3>
+        <p class="game-desc">Catch as many falling hearts as you can in 30 seconds!</p>
+        <button class="play-btn" onclick="startCatchGame()">Play Now</button>
+      </div>
+      
+      <div class="game-card">
+        <div class="game-icon">
+          <svg width="50" height="50" viewBox="0 0 24 24" fill="var(--lavender-soft)">
+            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+          </svg>
+        </div>
+        <h3 class="game-title font-display">Secret Message</h3>
+        <p class="game-desc">Enter Saku's secret password to unlock a special message!</p>
+        <button class="play-btn" onclick="startSecretGame()">Unlock</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Memory Match Game -->
+  <div class="memory-game" id="memoryGame">
+    <div class="game-header">
+      <span class="game-score">Moves: <span id="memoryMoves">0</span></span>
+      <h2 class="font-display section-title" style="margin: 0;">Memory Match</h2>
+      <button class="close-btn" onclick="closeMemoryGame()">&times;</button>
+    </div>
+    <div class="memory-grid" id="memoryGrid"></div>
+  </div>
+
+  <!-- Quiz Game -->
+  <div class="quiz-game" id="quizGame">
+    <div class="game-header">
+      <span class="game-score">Score: <span id="quizScore">0</span>/5</span>
+      <h2 class="font-display section-title" style="margin: 0;">Love Quiz</h2>
+      <button class="close-btn" onclick="closeQuizGame()">&times;</button>
+    </div>
+    <div class="quiz-container" id="quizContainer"></div>
+  </div>
+
+  <!-- Catch Hearts Game -->
+  <div class="catch-game" id="catchGame">
+    <div class="catch-score">Hearts: <span id="catchScore">0</span></div>
+    <div class="catch-time">Time: <span id="catchTime">30</span>s</div>
+    <button class="close-btn" style="position: absolute; top: 1rem; left: 1rem; z-index: 10;" onclick="closeCatchGame()">&times;</button>
+    <div class="catch-area" id="catchArea"></div>
+  </div>
+
+  <!-- Secret Message Game -->
+  <div class="secret-game" id="secretGame">
+    <div class="secret-container">
+      <button class="close-btn" style="position: absolute; top: 1rem; right: 1rem;" onclick="closeSecretGame()">&times;</button>
+      <h2 class="font-display section-title">Secret Message</h2>
+      <p class="secret-hint">Enter Saku's secret password to unlock a special message for Mehi...</p>
+      <p class="secret-hint" style="font-size: 0.9rem; opacity: 0.7;">Hint: What day did we first meet? (DD/MM format)</p>
+      <input type="text" class="secret-input" id="secretInput" placeholder="Enter password..." maxlength="10">
+      <button class="play-btn" onclick="checkSecret()">Unlock Message</button>
+      
+      <div class="secret-message" id="secretMessage">
+        <p class="letter-text" style="color: var(--accent-warm); font-size: 1.3rem; margin-bottom: 1rem;">
+          Mehi, my love,
+        </p>
+        <p class="letter-text">
+          If you're reading this, it means you remembered our special day. That makes me so happy!
+          I want you to know that loving you is the easiest thing I've ever done. You are my sunshine,
+          my moonlight, and every star in my sky.
+        </p>
+        <p class="letter-text" style="margin-top: 1rem;">
+          Thank you for being you. Thank you for choosing me. I love you more than words could ever express.
+        </p>
+        <p class="letter-signature font-display" style="margin-top: 1.5rem;">
+          With all my heart,<br>
+          Saku
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p class="footer-text">
+      Made with <span class="footer-heart">&#10084;</span> by Saku for Mehi
+    </p>
+    <p class="footer-text" style="margin-top: 0.5rem; opacity: 0.7;">
+      Forever and Always
+    </p>
+  </footer>
+
+  <script>
+    // Initialize variables first
+    const heartsContainer = document.getElementById('heartsContainer');
+    const navPills = document.querySelectorAll('.nav-pill');
+    const sections = document.querySelectorAll('.section');
+    const memoryCards = document.querySelectorAll('.memory-card');
+    
+    // Memory Game State
+    let memoryMoves = 0;
+    let flippedCards = [];
+    let matchedPairs = 0;
+    let canFlip = true;
+    
+    // Quiz Game State
+    let currentQuestion = 0;
+    let quizScore = 0;
+    
+    // Catch Game State
+    let catchScore = 0;
+    let catchInterval = null;
+    let gameTimer = null;
+    
+    // Quiz Questions
+    const quizQuestions = [
+      {
+        question: "What day did Saku and Mehi first meet?",
+        options: ["10th January", "28th January", "3rd February", "14th February"],
+        correct: 0
+      },
+      {
+        question: "When did Saku and Mehi start their relationship?",
+        options: ["10th January", "28th January", "3rd February", "14th February"],
+        correct: 1
+      },
+      {
+        question: "What special day was Saku's proposal?",
+        options: ["New Year", "Mehi's Birthday", "Valentine's Day", "Christmas"],
+        correct: 2
+      },
+      {
+        question: "What is Mehi's favorite color?",
+        options: ["Pink", "Lavender", "Blue", "Red"],
+        correct: 1
+      },
+      {
+        question: "Who created this special page for Mehi?",
+        options: ["Raju", "Saku", "Amit", "Rahul"],
+        correct: 1
+      }
+    ];
+    
+    // Memory Game Icons
+    const memoryIcons = ['&#10084;', '&#9733;', '&#9728;', '&#9790;', '&#9788;', '&#9827;', '&#9829;', '&#9830;'];
+    
+    // Create floating hearts background
+    function createFloatingHearts() {
+      const heartSVG = `<svg viewBox="0 0 24 24" fill="var(--accent)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+      
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.innerHTML = heartSVG;
+        
+        const size = Math.random() * 30 + 15;
+        heart.style.width = size + 'px';
+        heart.style.height = size + 'px';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = (Math.random() * 10 + 15) + 's';
+        heart.style.animationDelay = (Math.random() * 10) + 's';
+        
+        heartsContainer.appendChild(heart);
+      }
+    }
+    
+    // Create sparkles
+    function createSparkles() {
+      for (let i = 0; i < 20; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = Math.random() * 100 + '%';
+        sparkle.style.top = Math.random() * 100 + '%';
+        sparkle.style.animationDelay = Math.random() * 2 + 's';
+        heartsContainer.appendChild(sparkle);
+      }
+    }
+    
+    // Navigation
+    navPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const targetSection = pill.dataset.section;
+        
+        navPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        
+        sections.forEach(section => {
+          section.classList.remove('active');
+          if (section.id === targetSection) {
+            section.classList.add('active');
+            
+            // Animate memory cards when section becomes visible
+            if (targetSection === 'memories') {
+              animateMemoryCards();
+            }
+          }
+        });
+      });
+    });
+    
+    // Animate memory cards on scroll/reveal
+    function animateMemoryCards() {
+      const cards = document.querySelectorAll('.memory-card');
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.classList.add('visible');
+        }, index * 200);
+      });
+    }
+    
+    // Initial animation for memory cards
+    setTimeout(animateMemoryCards, 500);
+    
+    // Memory Match Game
+    function startMemoryGame() {
+      document.getElementById('memoryGame').classList.add('active');
+      initMemoryGame();
+    }
+    
+    function closeMemoryGame() {
+      document.getElementById('memoryGame').classList.remove('active');
+    }
+    
+    function initMemoryGame() {
+      memoryMoves = 0;
+      flippedCards = [];
+      matchedPairs = 0;
+      canFlip = true;
+      document.getElementById('memoryMoves').textContent = '0';
+      
+      const grid = document.getElementById('memoryGrid');
+      grid.innerHTML = '';
+      
+      // Create pairs
+      const icons = [...memoryIcons, ...memoryIcons];
+      shuffleArray(icons);
+      
+      icons.forEach((icon, index) => {
+        const card = document.createElement('div');
+        card.className = 'memory-card-item';
+        card.dataset.icon = icon;
+        card.dataset.index = index;
+        card.innerHTML = '?';
+        card.addEventListener('click', () => flipCard(card));
+        grid.appendChild(card);
+      });
+    }
+    
+    function flipCard(card) {
+      if (!canFlip || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+      
+      card.classList.add('flipped');
+      card.innerHTML = card.dataset.icon;
+      flippedCards.push(card);
+      
+      if (flippedCards.length === 2) {
+        memoryMoves++;
+        document.getElementById('memoryMoves').textContent = memoryMoves;
+        canFlip = false;
+        
+        if (flippedCards[0].dataset.icon === flippedCards[1].dataset.icon) {
+          flippedCards[0].classList.add('matched');
+          flippedCards[1].classList.add('matched');
+          matchedPairs++;
+          flippedCards = [];
+          canFlip = true;
+          
+          if (matchedPairs === 8) {
+            setTimeout(() => {
+              alert(`Congratulations! You won in ${memoryMoves} moves!`);
+            }, 500);
+          }
+        } else {
+          setTimeout(() => {
+            flippedCards[0].classList.remove('flipped');
+            flippedCards[0].innerHTML = '?';
+            flippedCards[1].classList.remove('flipped');
+            flippedCards[1].innerHTML = '?';
+            flippedCards = [];
+            canFlip = true;
+          }, 1000);
+        }
+      }
+    }
+    
+    // Quiz Game
+    function startQuizGame() {
+      document.getElementById('quizGame').classList.add('active');
+      initQuizGame();
+    }
+    
+    function closeQuizGame() {
+      document.getElementById('quizGame').classList.remove('active');
+    }
+    
+    function initQuizGame() {
+      currentQuestion = 0;
+      quizScore = 0;
+      document.getElementById('quizScore').textContent = '0';
+      showQuestion();
+    }
+    
+    function showQuestion() {
+      const container = document.getElementById('quizContainer');
+      
+      if (currentQuestion >= quizQuestions.length) {
+        container.innerHTML = `
+          <div class="quiz-result">
+            <h2 class="font-display section-title">Quiz Complete!</h2>
+            <p style="color: var(--accent-warm); font-size: 1.5rem; margin: 1rem 0;">You scored ${quizScore}/5!</p>
+            <p style="color: var(--lavender-soft);">${quizScore === 5 ? 'Perfect! You know us so well!' : 'Great effort! Saku loves you anyway!'}</p>
+            <button class="play-btn" style="margin-top: 1.5rem;" onclick="initQuizGame()">Play Again</button>
+          </div>
+        `;
+        return;
+      }
+      
+      const q = quizQuestions[currentQuestion];
+      container.innerHTML = `
+        <p class="quiz-question">${q.question}</p>
+        <div class="quiz-options">
+          ${q.options.map((opt, i) => `
+            <button class="quiz-option" data-index="${i}">${opt}</button>
+          `).join('')}
+        </div>
+      `;
+      
+      container.querySelectorAll('.quiz-option').forEach(btn => {
+        btn.addEventListener('click', () => selectAnswer(parseInt(btn.dataset.index)));
+      });
+    }
+    
+    function selectAnswer(index) {
+      const correct = quizQuestions[currentQuestion].correct;
+      const options = document.querySelectorAll('.quiz-option');
+      
+      options.forEach((opt, i) => {
+        opt.disabled = true;
+        if (i === correct) {
+          opt.classList.add('correct');
+        } else if (i === index && index !== correct) {
+          opt.classList.add('wrong');
+        }
+      });
+      
+      if (index === correct) {
+        quizScore++;
+        document.getElementById('quizScore').textContent = quizScore;
+      }
+      
+      setTimeout(() => {
+        currentQuestion++;
+        showQuestion();
+      }, 1500);
+    }
+    
+    // Catch Hearts Game
+    function startCatchGame() {
+      document.getElementById('catchGame').classList.add('active');
+      initCatchGame();
+    }
+    
+    function closeCatchGame() {
+      document.getElementById('catchGame').classList.remove('active');
+      if (catchInterval) clearInterval(catchInterval);
+      if (gameTimer) clearInterval(gameTimer);
+    }
+    
+    function initCatchGame() {
+      catchScore = 0;
+      document.getElementById('catchScore').textContent = '0';
+      document.getElementById('catchTime').textContent = '30';
+      
+      const area = document.getElementById('catchArea');
+      area.innerHTML = '';
+      
+      let timeLeft = 30;
+      
+      gameTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('catchTime').textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(gameTimer);
+          clearInterval(catchInterval);
+          setTimeout(() => {
+            alert(`Time's up! You caught ${catchScore} hearts!`);
+          }, 500);
+        }
+      }, 1000);
+      
+      catchInterval = setInterval(() => {
+        createFallingHeart();
+      }, 800);
+    }
+    
+    function createFallingHeart() {
+      const area = document.getElementById('catchArea');
+      const heart = document.createElement('div');
+      heart.className = 'falling-heart';
+      heart.innerHTML = '&#10084;';
+      heart.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+      heart.style.color = `hsl(${Math.random() * 60 + 280}, 70%, 70%)`;
+      heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      
+      heart.addEventListener('click', () => {
+        catchScore++;
+        document.getElementById('catchScore').textContent = catchScore;
+        heart.style.transform = 'scale(1.5)';
+        heart.style.opacity = '0';
+        setTimeout(() => heart.remove(), 200);
+      });
+      
+      area.appendChild(heart);
+      
+      setTimeout(() => {
+        if (heart.parentNode) heart.remove();
+      }, 4000);
+    }
+    
+    // Secret Message Game
+    function startSecretGame() {
+      document.getElementById('secretGame').classList.add('active');
+      document.getElementById('secretInput').value = '';
+      document.getElementById('secretMessage').classList.remove('visible');
+    }
+    
+    function closeSecretGame() {
+      document.getElementById('secretGame').classList.remove('active');
+    }
+    
+    function checkSecret() {
+      const input = document.getElementById('secretInput').value.toLowerCase().trim();
+      // Password is 10/01 or variations
+      if (input === '10/01' || input === '10-01' || input === '1001' || input === '10/01/26' || input === '10-01-26') {
+        document.getElementById('secretMessage').classList.add('visible');
+      } else {
+        alert('Not quite right! Try again with the date format DD/MM');
+      }
+    }
+    
+    // Handle enter key for secret input
+    document.getElementById('secretInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        checkSecret();
+      }
+    });
+    
+    // Utility: Shuffle array
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+    
+    // Initialize
+    createFloatingHearts();
+    createSparkles();
+    
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      threshold: 0.2,
+      rootMargin: '0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+    
+    memoryCards.forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>
